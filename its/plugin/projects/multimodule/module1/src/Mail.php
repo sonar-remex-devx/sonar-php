@@ -1101,7 +1101,7 @@ class Zend_Mail extends Zend_Mime_Message
             $hostName = php_uname('n');
         }
 
-        return sha1($time . $user . $rand . $recipient) . '@' . $hostName;
+        return hash('sha256', $time . $user . $rand . $recipient) . '@' . $hostName;
     }
 
     /**
