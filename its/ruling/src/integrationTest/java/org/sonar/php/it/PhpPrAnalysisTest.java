@@ -23,9 +23,13 @@ import com.sonar.orchestrator.locator.FileLocation;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.attribute.FileAttribute;
+import java.nio.file.attribute.PosixFilePermission;
+import java.nio.file.attribute.PosixFilePermissions;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Stream;
 import org.apache.commons.io.FileUtils;
 import org.junit.jupiter.api.BeforeAll;
@@ -166,9 +170,10 @@ public class PhpPrAnalysisTest {
   }
 
   private static void loadProfile(Orchestrator orchestrator, String profile) throws IOException {
-    File file = File.createTempFile("profile", ".xml");
+    FileAttribute<Set<PosixFilePermission>> ownerOnlyPermissions = PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rwx------"));
+    File file = Files.createTempFile("profile", ".xml", ownerOnlyPermissions).toFile();
     Files.write(file.toPath(), profile.getBytes());
     orchestrator.getServer().restoreProfile(FileLocation.of(file));
-    file.delete();
+    Files.deleteIfExists(file.toPath());
   }
 }
