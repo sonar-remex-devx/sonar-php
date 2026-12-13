@@ -174,6 +174,6 @@ public class PhpPrAnalysisTest {
     File file = Files.createTempFile("profile", ".xml", attr).toFile();
     Files.write(file.toPath(), profile.getBytes());
     orchestrator.getServer().restoreProfile(FileLocation.of(file));
-    file.delete();
+    Files.delete(file.toPath());
   }
 }
