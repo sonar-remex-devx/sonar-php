@@ -37,6 +37,11 @@ dependencies {
   "integrationTestImplementation"(libs.awaitility)
   "integrationTestCompileOnly"(libs.jsr305)
   "integrationTestRuntimeOnly"(libs.junit.platform.launcher)
+
+  constraints {
+    "integrationTestImplementation"(libs.spring.beans)
+    "integrationTestImplementation"(libs.spring.expression)
+  }
 }
 
 integrationTest {
