@@ -40,6 +40,11 @@ dependencies {
   testImplementation(libs.sonar.testing.harness)
   testImplementation(libs.sslr.testing.harness)
   testRuntimeOnly(libs.junit.platform.launcher)
+
+  constraints {
+    testImplementation(libs.guava)
+    testImplementation(libs.commons.codec)
+  }
 }
 
 description = "SonarSource PHP Analyzer :: Sonar Plugin"
