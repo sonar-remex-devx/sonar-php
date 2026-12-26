@@ -30,6 +30,10 @@ dependencies {
   "integrationTestImplementation"(libs.sonar.analyzer.commons)
   "integrationTestImplementation"(libs.sonar.orchestrator.junit5)
   "integrationTestRuntimeOnly"(libs.junit.platform.launcher)
+
+  constraints {
+    "integrationTestImplementation"(libs.commons.codec)
+  }
 }
 
 integrationTest {

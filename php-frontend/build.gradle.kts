@@ -42,6 +42,12 @@ dependencies {
 
   testFixturesImplementation(libs.sonar.analyzer.test.commons)
   testFixturesImplementation(libs.sonar.plugin.api.impl)
+
+  constraints {
+    testImplementation(libs.guava)
+    testImplementation(libs.commons.codec)
+    testFixturesImplementation(libs.commons.codec)
+  }
 }
 
 publishing {

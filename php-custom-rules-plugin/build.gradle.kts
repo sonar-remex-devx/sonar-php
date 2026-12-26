@@ -28,6 +28,10 @@ dependencies {
   testImplementation(libs.sonar.plugin.api.impl)
   testImplementation(testFixtures(project(":php-frontend")))
   testRuntimeOnly(libs.junit.platform.launcher)
+
+  constraints {
+    testImplementation(libs.commons.codec)
+  }
 }
 
 description = "PHP Custom Rules Example for SonarQube"
